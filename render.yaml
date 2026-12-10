@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: servant-mcp
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # Render sets $PORT; server.py reads it. HOST must be 0.0.0.0 to be reachable.
+    startCommand: python server.py --http
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.1
+      - key: HOST
+        value: 0.0.0.0
+      # The server stores nothing, so no disk is needed.
